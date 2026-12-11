@@ -20,6 +20,7 @@ public class VentanaPrincipal extends JFrame {
     private final JTabbedPane pestañas = new JTabbedPane();
     private final PanelDepartamentos panelDepartamentos =
             new PanelDepartamentos();
+    private final PanelProyectos panelProyectos = new PanelProyectos();
 
     public VentanaPrincipal() {
         setTitle("EMPRESAsegOp - Panel principal");
@@ -35,12 +36,17 @@ public class VentanaPrincipal extends JFrame {
 
         pestañas.addTab("Empleados", crearPanelEmpleados());
         pestañas.addTab("Departamentos", panelDepartamentos);
+        pestañas.addTab("Proyectos", panelProyectos);
         pestañas.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(ChangeEvent evento) {
                 if (pestañas.getSelectedComponent() == panelDepartamentos) {
                     // Recarga empleados nuevos antes de usar el combo de director.
                     panelDepartamentos.cargarDniDirectores();
+                }
+                if (pestañas.getSelectedComponent() == panelProyectos) {
+                    // Recarga departamentos nuevos antes de crear proyectos.
+                    panelProyectos.recargarCombos();
                 }
             }
         });
