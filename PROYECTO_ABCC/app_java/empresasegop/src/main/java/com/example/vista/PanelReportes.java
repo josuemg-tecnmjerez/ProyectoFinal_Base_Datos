@@ -34,7 +34,7 @@ public class PanelReportes extends JPanel {
 
     public PanelReportes() {
         setLayout(new BorderLayout(10, 10));
-        setBackground(new Color(244, 247, 252));
+        setBackground(EstilosUI.FONDO_GENERAL);
         setBorder(new EmptyBorder(12, 12, 12, 12));
 
         add(crearBarraAcciones(), BorderLayout.NORTH);
@@ -48,7 +48,7 @@ public class PanelReportes extends JPanel {
 
     private JPanel crearBarraAcciones() {
         JPanel barra = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 8));
-        barra.setBackground(Color.WHITE);
+        barra.setBackground(EstilosUI.FONDO_TARJETA);
         barra.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
         JButton btnActualizar = crearBoton("Actualizar Gráficas");
@@ -82,21 +82,19 @@ public class PanelReportes extends JPanel {
 
     private JPanel crearTablaBitacora() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(new Color(203, 213, 225)),
-                "Bitácora de Triggers"));
+        EstilosUI.estilizarTarjeta(panel, "Bitácora de Triggers");
 
         modeloBitacora = crearModelo(
                 reporteControlador.obtenerConsultaBitacora());
         tablaBitacora = modeloBitacora == null
                 ? new JTable() : new JTable(modeloBitacora);
         tablaBitacora.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tablaBitacora.setRowHeight(22);
         tablaBitacora.getTableHeader().setReorderingAllowed(false);
         tablaBitacora.setDefaultEditor(Object.class, null);
+        EstilosUI.estilizarTabla(tablaBitacora);
 
         JScrollPane scroll = new JScrollPane(tablaBitacora);
+        EstilosUI.estilizarScroll(scroll);
         scroll.setPreferredSize(new java.awt.Dimension(0, 170));
         panel.add(scroll, BorderLayout.CENTER);
         return panel;
@@ -104,9 +102,13 @@ public class PanelReportes extends JPanel {
 
     private JButton crearBoton(String texto) {
         JButton boton = new JButton(texto);
-        boton.setBackground(new Color(37, 99, 235));
-        boton.setForeground(Color.WHITE);
-        boton.setFocusPainted(false);
+        if ("Actualizar Gráficas".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.SECUNDARIO, Color.WHITE);
+        } else {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.PRIMARIO, Color.WHITE);
+        }
         return boton;
     }
 

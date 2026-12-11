@@ -67,7 +67,7 @@ public class PanelAsignaciones extends JPanel {
 
     public PanelAsignaciones() {
         setLayout(new BorderLayout());
-        setBackground(new Color(244, 247, 252));
+        setBackground(EstilosUI.FONDO_GENERAL);
         setBorder(new EmptyBorder(12, 12, 12, 12));
 
         JTabbedPane pestañasInternas = new JTabbedPane();
@@ -81,7 +81,7 @@ public class PanelAsignaciones extends JPanel {
 
     private JPanel crearPanelTrabajaEn() {
         JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBackground(new Color(244, 247, 252));
+        panel.setBackground(EstilosUI.FONDO_GENERAL);
         panel.setBorder(new EmptyBorder(10, 10, 10, 10));
 
         JPanel formulario = crearBordeFormulario("Asignación de proyecto");
@@ -95,6 +95,10 @@ public class PanelAsignaciones extends JPanel {
         cmbProyectoTrabaja = new JComboBox<String>();
         txtHoras = new JTextField(10);
         lblTotalHoras = new JLabel("Total horas del empleado: 0");
+        EstilosUI.estilizarCombo(cmbEmpleadoTrabaja);
+        EstilosUI.estilizarCombo(cmbProyectoTrabaja);
+        EstilosUI.estilizarCampoTexto(
+                txtHoras, "Horas asignadas", false);
 
         agregarCampo(campos, c, 0, "Empleado:", cmbEmpleadoTrabaja);
         agregarCampo(campos, c, 1, "Proyecto:", cmbProyectoTrabaja);
@@ -151,13 +155,15 @@ public class PanelAsignaciones extends JPanel {
                 cargarFilaTrabajaEn();
             }
         });
-        panel.add(new JScrollPane(tablaTrabaja), BorderLayout.CENTER);
+        JScrollPane scroll = new JScrollPane(tablaTrabaja);
+        EstilosUI.estilizarScroll(scroll);
+        panel.add(scroll, BorderLayout.CENTER);
         return panel;
     }
 
     private JPanel crearPanelSubordinados() {
         JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBackground(new Color(244, 247, 252));
+        panel.setBackground(EstilosUI.FONDO_GENERAL);
         panel.setBorder(new EmptyBorder(10, 10, 10, 10));
 
         JPanel formulario = crearBordeFormulario("Datos del subordinado");
@@ -174,6 +180,14 @@ public class PanelAsignaciones extends JPanel {
         cmbSexo.addItem("F");
         txtFechaNac = new JTextField(10);
         txtRelacion = new JTextField(16);
+        EstilosUI.estilizarCombo(cmbEmpleadoSubordinado);
+        EstilosUI.estilizarCampoTexto(
+                txtNombreSubordinado, "Nombre del subordinado", false);
+        EstilosUI.estilizarCombo(cmbSexo);
+        EstilosUI.estilizarCampoTexto(
+                txtFechaNac, "AAAA-MM-DD", false);
+        EstilosUI.estilizarCampoTexto(
+                txtRelacion, "Relación familiar", false);
 
         agregarCampo(campos, c, 0, "Empleado:", cmbEmpleadoSubordinado);
         agregarCampo(campos, c, 1, "Nombre:", txtNombreSubordinado);
@@ -219,18 +233,22 @@ public class PanelAsignaciones extends JPanel {
                 cargarFilaSubordinado();
             }
         });
-        panel.add(new JScrollPane(tablaSubordinados), BorderLayout.CENTER);
+        JScrollPane scroll = new JScrollPane(tablaSubordinados);
+        EstilosUI.estilizarScroll(scroll);
+        panel.add(scroll, BorderLayout.CENTER);
         return panel;
     }
 
     private JPanel crearPanelVista() {
         JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBackground(new Color(244, 247, 252));
+        panel.setBackground(EstilosUI.FONDO_GENERAL);
         panel.setBorder(new EmptyBorder(10, 10, 10, 10));
 
         JPanel barra = new JPanel(new FlowLayout(FlowLayout.LEFT));
         barra.setOpaque(false);
         txtBuscarVista = new JTextField(24);
+        EstilosUI.estilizarCampoTexto(
+                txtBuscarVista, "Empleado, proyecto o departamento", true);
         JButton btnBuscar = crearBoton("Buscar");
         JButton btnRefrescar = crearBoton("Refrescar");
 
@@ -256,20 +274,15 @@ public class PanelAsignaciones extends JPanel {
         panel.add(barra, BorderLayout.NORTH);
         modeloVista = crearModelo(trabajaEnDAO.obtenerConsultaVista());
         tablaVista = crearTabla(modeloVista);
-        panel.add(new JScrollPane(tablaVista), BorderLayout.CENTER);
+        JScrollPane scroll = new JScrollPane(tablaVista);
+        EstilosUI.estilizarScroll(scroll);
+        panel.add(scroll, BorderLayout.CENTER);
         return panel;
     }
 
     private JPanel crearBordeFormulario(String titulo) {
         JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(new Color(203, 213, 225)),
-                titulo,
-                TitledBorder.LEFT,
-                TitledBorder.TOP,
-                new Font("SansSerif", Font.BOLD, 14),
-                new Color(31, 41, 55)));
+        EstilosUI.estilizarTarjeta(panel, titulo);
         return panel;
     }
 
@@ -307,9 +320,21 @@ public class PanelAsignaciones extends JPanel {
 
     private JButton crearBoton(String texto) {
         JButton boton = new JButton(texto);
-        boton.setBackground(new Color(37, 99, 235));
-        boton.setForeground(Color.WHITE);
-        boton.setFocusPainted(false);
+        if ("Agregar".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.PRIMARIO, Color.WHITE);
+        } else if ("Actualizar".equals(texto)
+                || "Buscar".equals(texto)
+                || "Refrescar".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.SECUNDARIO, Color.WHITE);
+        } else if ("Eliminar".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.PELIGRO, Color.WHITE);
+        } else {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.NEUTRO, EstilosUI.TEXTO_PRINCIPAL);
+        }
         return boton;
     }
 
@@ -325,9 +350,9 @@ public class PanelAsignaciones extends JPanel {
     private JTable crearTabla(ResultSetTableModel modelo) {
         JTable tabla = modelo == null ? new JTable() : new JTable(modelo);
         tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tabla.setRowHeight(24);
         tabla.getTableHeader().setReorderingAllowed(false);
         tabla.setDefaultEditor(Object.class, null);
+        EstilosUI.estilizarTabla(tabla);
         return tabla;
     }
 

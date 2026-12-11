@@ -67,7 +67,7 @@ public class PanelDepartamentos extends JPanel {
 
     public PanelDepartamentos() {
         setLayout(new BorderLayout(0, 12));
-        setBackground(new Color(244, 247, 252));
+        setBackground(EstilosUI.FONDO_GENERAL);
         setBorder(new EmptyBorder(16, 16, 16, 16));
 
         add(crearSeccionDepartamentos(), BorderLayout.NORTH);
@@ -93,6 +93,13 @@ public class PanelDepartamentos extends JPanel {
         txtFechaIngreso = new JTextField(10);
         cmbDniDirector = new JComboBox<String>();
         cmbDniDirector.addItem("Ninguno");
+        EstilosUI.estilizarCampoTexto(
+                txtNumeroDpto, "Número del departamento", false);
+        EstilosUI.estilizarCampoTexto(
+                txtNombreDpto, "Nombre del departamento", false);
+        EstilosUI.estilizarCampoTexto(
+                txtFechaIngreso, "AAAA-MM-DD", false);
+        EstilosUI.estilizarCombo(cmbDniDirector);
 
         agregarCampo(formulario, c, 0, 0, "Número:", txtNumeroDpto);
         agregarCampo(formulario, c, 1, 0, "Nombre:", txtNombreDpto);
@@ -100,6 +107,8 @@ public class PanelDepartamentos extends JPanel {
         agregarCampo(formulario, c, 3, 0, "Fecha ingreso:", txtFechaIngreso);
 
         txtBuscar = new JTextField(16);
+        EstilosUI.estilizarCampoTexto(
+                txtBuscar, "Número o nombre", true);
         JButton btnBuscar = crearBoton("Buscar");
         btnBuscar.addActionListener(new ActionListener() {
             @Override
@@ -171,7 +180,10 @@ public class PanelDepartamentos extends JPanel {
                 cargarFilaDepartamento();
             }
         });
-        seccion.add(new JScrollPane(tablaDepartamentos), BorderLayout.CENTER);
+        JScrollPane scrollDepartamentos =
+                new JScrollPane(tablaDepartamentos);
+        EstilosUI.estilizarScroll(scrollDepartamentos);
+        seccion.add(scrollDepartamentos, BorderLayout.CENTER);
         return seccion;
     }
 
@@ -183,6 +195,9 @@ public class PanelDepartamentos extends JPanel {
         formulario.setOpaque(false);
         cmbNumeroDpto = new JComboBox<String>();
         txtUbicacion = new JTextField(18);
+        EstilosUI.estilizarCombo(cmbNumeroDpto);
+        EstilosUI.estilizarCampoTexto(
+                txtUbicacion, "Ubicación del departamento", false);
 
         formulario.add(new JLabel("Departamento:"));
         formulario.add(cmbNumeroDpto);
@@ -240,20 +255,16 @@ public class PanelDepartamentos extends JPanel {
                 cargarFilaLocalizacion();
             }
         });
-        seccion.add(new JScrollPane(tablaLocalizaciones), BorderLayout.CENTER);
+        JScrollPane scrollLocalizaciones =
+                new JScrollPane(tablaLocalizaciones);
+        EstilosUI.estilizarScroll(scrollLocalizaciones);
+        seccion.add(scrollLocalizaciones, BorderLayout.CENTER);
         return seccion;
     }
 
     private JPanel crearSeccion(String titulo) {
         JPanel seccion = new JPanel();
-        seccion.setBackground(Color.WHITE);
-        seccion.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(new Color(203, 213, 225)),
-                titulo,
-                TitledBorder.LEFT,
-                TitledBorder.TOP,
-                new java.awt.Font("SansSerif", java.awt.Font.BOLD, 14),
-                new Color(31, 41, 55)));
+        EstilosUI.estilizarTarjeta(seccion, titulo);
         return seccion;
     }
 
@@ -270,9 +281,20 @@ public class PanelDepartamentos extends JPanel {
 
     private JButton crearBoton(String texto) {
         JButton boton = new JButton(texto);
-        boton.setBackground(new Color(37, 99, 235));
-        boton.setForeground(Color.WHITE);
-        boton.setFocusPainted(false);
+        if ("Agregar".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.PRIMARIO, Color.WHITE);
+        } else if ("Actualizar".equals(texto)
+                || "Buscar".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.SECUNDARIO, Color.WHITE);
+        } else if ("Eliminar".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.PELIGRO, Color.WHITE);
+        } else {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.NEUTRO, EstilosUI.TEXTO_PRINCIPAL);
+        }
         return boton;
     }
 
@@ -288,9 +310,9 @@ public class PanelDepartamentos extends JPanel {
     private JTable crearTabla(ResultSetTableModel modelo) {
         JTable tabla = modelo == null ? new JTable() : new JTable(modelo);
         tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tabla.setRowHeight(24);
         tabla.getTableHeader().setReorderingAllowed(false);
         tabla.setDefaultEditor(Object.class, null);
+        EstilosUI.estilizarTabla(tabla);
         return tabla;
     }
 

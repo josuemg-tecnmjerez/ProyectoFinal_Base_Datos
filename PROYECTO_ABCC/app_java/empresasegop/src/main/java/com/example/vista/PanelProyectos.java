@@ -47,7 +47,7 @@ public class PanelProyectos extends JPanel {
 
     public PanelProyectos() {
         setLayout(new BorderLayout(10, 10));
-        setBackground(new Color(244, 247, 252));
+        setBackground(EstilosUI.FONDO_GENERAL);
         setBorder(new EmptyBorder(16, 16, 16, 16));
 
         add(crearFormulario(), BorderLayout.NORTH);
@@ -59,14 +59,7 @@ public class PanelProyectos extends JPanel {
 
     private JPanel crearFormulario() {
         JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(new Color(203, 213, 225)),
-                "Datos del proyecto",
-                TitledBorder.LEFT,
-                TitledBorder.TOP,
-                new Font("SansSerif", Font.BOLD, 14),
-                new Color(31, 41, 55)));
+        EstilosUI.estilizarTarjeta(panel, "Datos del proyecto");
 
         JPanel campos = new JPanel(new GridBagLayout());
         campos.setOpaque(false);
@@ -78,6 +71,13 @@ public class PanelProyectos extends JPanel {
         txtNombreProyecto = new JTextField(18);
         txtUbicacionProyecto = new JTextField(18);
         cmbDepartamento = new JComboBox<String>();
+        EstilosUI.estilizarCampoTexto(
+                txtNumProyecto, "Número del proyecto", false);
+        EstilosUI.estilizarCampoTexto(
+                txtNombreProyecto, "Nombre del proyecto", false);
+        EstilosUI.estilizarCampoTexto(
+                txtUbicacionProyecto, "Ubicación del proyecto", false);
+        EstilosUI.estilizarCombo(cmbDepartamento);
 
         agregarCampo(campos, c, 0, "Número:", txtNumProyecto);
         agregarCampo(campos, c, 1, "Nombre:", txtNombreProyecto);
@@ -85,6 +85,8 @@ public class PanelProyectos extends JPanel {
         agregarCampo(campos, c, 3, "Departamento:", cmbDepartamento);
 
         txtBuscar = new JTextField(18);
+        EstilosUI.estilizarCampoTexto(
+                txtBuscar, "Número, nombre o ubicación", true);
         JButton btnBuscar = crearBoton("Buscar");
         btnBuscar.addActionListener(new ActionListener() {
             @Override
@@ -148,22 +150,15 @@ public class PanelProyectos extends JPanel {
 
     private JPanel crearTabla() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(new Color(203, 213, 225)),
-                "Proyectos",
-                TitledBorder.LEFT,
-                TitledBorder.TOP,
-                new Font("SansSerif", Font.BOLD, 14),
-                new Color(31, 41, 55)));
+        EstilosUI.estilizarTarjeta(panel, "Proyectos");
 
         modeloProyectos = crearModelo(proyectoDAO.obtenerConsultaTodos());
         tablaProyectos = modeloProyectos == null
                 ? new JTable() : new JTable(modeloProyectos);
         tablaProyectos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tablaProyectos.setRowHeight(24);
         tablaProyectos.getTableHeader().setReorderingAllowed(false);
         tablaProyectos.setDefaultEditor(Object.class, null);
+        EstilosUI.estilizarTabla(tablaProyectos);
         tablaProyectos.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent evento) {
@@ -171,7 +166,9 @@ public class PanelProyectos extends JPanel {
             }
         });
 
-        panel.add(new JScrollPane(tablaProyectos), BorderLayout.CENTER);
+        JScrollPane scroll = new JScrollPane(tablaProyectos);
+        EstilosUI.estilizarScroll(scroll);
+        panel.add(scroll, BorderLayout.CENTER);
         return panel;
     }
 
@@ -188,9 +185,20 @@ public class PanelProyectos extends JPanel {
 
     private JButton crearBoton(String texto) {
         JButton boton = new JButton(texto);
-        boton.setBackground(new Color(37, 99, 235));
-        boton.setForeground(Color.WHITE);
-        boton.setFocusPainted(false);
+        if ("Agregar".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.PRIMARIO, Color.WHITE);
+        } else if ("Actualizar".equals(texto)
+                || "Buscar".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.SECUNDARIO, Color.WHITE);
+        } else if ("Eliminar".equals(texto)) {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.PELIGRO, Color.WHITE);
+        } else {
+            EstilosUI.estilizarBoton(
+                    boton, EstilosUI.NEUTRO, EstilosUI.TEXTO_PRINCIPAL);
+        }
         return boton;
     }
 
