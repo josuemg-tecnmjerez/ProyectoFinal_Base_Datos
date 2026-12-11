@@ -75,7 +75,7 @@ public class VentanaPrincipal extends JFrame {
         textos.setOpaque(false);
         textos.setLayout(new BorderLayout(0, 8));
 
-        JLabel titulo = new JLabel("EMPRESAsegOp");
+        JLabel titulo = new JLabel("EMPRESA");
         titulo.setForeground(Color.WHITE);
         titulo.setFont(new Font("SansSerif", Font.BOLD, 28));
 
