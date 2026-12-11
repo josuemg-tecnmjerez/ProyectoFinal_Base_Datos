@@ -1,7 +1,7 @@
-package com.empresa.empresasegop.dao;
+package com.example.dao;
 
-import com.empresa.empresasegop.config.ConexionBD;
-import com.empresa.empresasegop.modelo.Usuario;
+import com.example.config.ConexionBD;
+import com.example.modelo.Usuario;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

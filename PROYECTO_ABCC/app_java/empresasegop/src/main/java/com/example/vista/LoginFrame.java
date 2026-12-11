@@ -1,8 +1,8 @@
-package com.empresa.empresasegop.vista;
+package com.example.vista;
 
-import com.empresa.empresasegop.controlador.LoginControlador;
-import com.empresa.empresasegop.modelo.Usuario;
+import com.example.controlador.LoginControlador;
 import java.awt.*;
+import java.lang.reflect.Method;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 

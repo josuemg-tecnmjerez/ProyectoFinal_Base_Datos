@@ -1,4 +1,4 @@
-package com.empresa.empresasegop.modelo;
+package com.example.modelo;
 
 public class Usuario {
     private int idUsuario;
