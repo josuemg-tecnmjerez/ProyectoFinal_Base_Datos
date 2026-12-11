@@ -1,8 +1,8 @@
 package com.example.vista;
 
 import com.example.controlador.LoginControlador;
+import com.example.modelo.Usuario;
 import java.awt.*;
-import java.lang.reflect.Method;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
@@ -56,8 +56,8 @@ public class LoginFrame extends JFrame {
 
         if (usuarioLogueado != null) {
             JOptionPane.showMessageDialog(this, "¡Bienvenido " + usuarioLogueado.getUsername() + " (" + usuarioLogueado.getRol() + ")!");
-            // En el siguiente paso aquí abriremos tu ventana principal ABCC
             dispose();
+            new VentanaPrincipal().setVisible(true);
         } else {
             JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.", "Error de acceso", JOptionPane.ERROR_MESSAGE);
         }

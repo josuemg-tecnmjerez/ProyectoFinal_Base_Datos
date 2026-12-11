@@ -1,7 +1,7 @@
-package com.empresa.empresasegop.controlador;
+package com.example.controlador;
 
-import com.empresa.empresasegop.dao.UsuarioDAO;
-import com.empresa.empresasegop.modelo.Usuario;
+import com.example.dao.UsuarioDAO;
+import com.example.modelo.Usuario;
 
 public class LoginControlador {
 

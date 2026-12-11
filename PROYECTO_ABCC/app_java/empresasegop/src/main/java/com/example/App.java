@@ -1,9 +1,15 @@
-package com.empresa.empresasegop;
+package com.example;
 
-import com.empresa.empresasegop.config.ConexionBD;
+import com.example.vista.LoginFrame;
+import javax.swing.SwingUtilities;
 
 public class App {
     public static void main(String[] args) {
-        ConexionBD.getInstancia();
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                new LoginFrame().setVisible(true);
+            }
+        });
     }
 }
