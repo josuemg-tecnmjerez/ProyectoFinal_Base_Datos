@@ -19,7 +19,6 @@
   </properties>
 
   <dependencies>
-    //aqui van las dependencias del proyecto
     <dependency>
       <groupId>com.oracle.database.jdbc</groupId>
       <artifactId>ojdbc11</artifactId>

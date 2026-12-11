@@ -1,6 +1,6 @@
 package com.empresa.empresasegop;
 
-import com.example.config.ConexionBD;
+import com.empresa.empresasegop.config.ConexionBD;
 
 public class App {
     public static void main(String[] args) {
