@@ -15,14 +15,14 @@ public class LoginFrame extends JFrame {
 
     public LoginFrame() {
         setTitle("Acceso - EMPRESA");
-        setSize(820, 520);
+        setSize(380, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
 
-        JPanel panel = new JPanel(new BorderLayout());
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBackground(EstilosUI.FONDO_GENERAL);
-        panel.add(crearPanelImagen(), BorderLayout.WEST);
+        panel.setBorder(new EmptyBorder(20, 20, 20, 20));
         panel.add(crearPanelFormulario(), BorderLayout.CENTER);
         add(panel);
 
@@ -30,89 +30,28 @@ public class LoginFrame extends JFrame {
         btnIngresar.addActionListener(e -> intentarLogin());
     }
 
-    private JPanel crearPanelImagen() {
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.setPreferredSize(new Dimension(310, 0));
-        panel.setBackground(EstilosUI.HEADER);
-        panel.setBorder(new EmptyBorder(48, 36, 48, 36));
-
-        JLabel titulo = new JLabel("EMPRESAsegOp");
-        titulo.setForeground(Color.WHITE);
-        titulo.setFont(new Font("SansSerif", Font.BOLD, 26));
-        panel.add(titulo, BorderLayout.NORTH);
-
-        JLabel espacioImagen = new JLabel(
-                "<html><center>ESPACIO PARA IMAGEN<br><br>"
-                + "Agrega aquí una imagen corporativa</center></html>");
-        espacioImagen.setHorizontalAlignment(SwingConstants.CENTER);
-        espacioImagen.setForeground(new Color(203, 213, 225));
-        espacioImagen.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        espacioImagen.setBorder(BorderFactory.createLineBorder(
-                new Color(71, 85, 105), 1, true));
-        panel.add(espacioImagen, BorderLayout.CENTER);
-
-        JLabel mensaje = new JLabel("Gestión segura y sencilla");
-        mensaje.setForeground(new Color(203, 213, 225));
-        panel.add(mensaje, BorderLayout.SOUTH);
-        return panel;
-    }
-
     private JPanel crearPanelFormulario() {
-        JPanel panel = new JPanel(new GridBagLayout());
+        JPanel panel = new JPanel(new GridLayout(3, 2, 10, 12));
         panel.setBackground(EstilosUI.FONDO_TARJETA);
-        panel.setBorder(new EmptyBorder(55, 70, 55, 70));
+        panel.setBorder(new EmptyBorder(18, 18, 18, 18));
 
-        GridBagConstraints c = new GridBagConstraints();
-        c.gridx = 0;
-        c.gridy = 0;
-        c.gridwidth = 2;
-        c.fill = GridBagConstraints.HORIZONTAL;
-        c.insets = new Insets(0, 0, 8, 0);
-
-        JLabel titulo = new JLabel("Iniciar sesión");
-        titulo.setFont(new Font("SansSerif", Font.BOLD, 28));
-        titulo.setForeground(EstilosUI.TEXTO_PRINCIPAL);
-        panel.add(titulo, c);
-
-        c.gridy++;
-        c.insets = new Insets(0, 0, 35, 0);
-        JLabel subtitulo = new JLabel(
-                "Ingresa tus datos para acceder al sistema");
-        EstilosUI.estilizarEtiquetaSecundaria(subtitulo);
-        panel.add(subtitulo, c);
-
-        c.gridy++;
-        c.gridwidth = 1;
-        c.insets = new Insets(0, 0, 7, 0);
-        panel.add(new JLabel("Usuario"), c);
-
-        c.gridy++;
-        c.insets = new Insets(0, 0, 18, 0);
+        panel.add(new JLabel("Usuario:"));
         txtUsuario = new JTextField();
         EstilosUI.estilizarCampoTexto(
                 txtUsuario, "Nombre de usuario", false);
-        txtUsuario.setPreferredSize(new Dimension(310, 42));
-        panel.add(txtUsuario, c);
+        panel.add(txtUsuario);
 
-        c.gridy++;
-        c.insets = new Insets(0, 0, 7, 0);
-        panel.add(new JLabel("Contraseña"), c);
-
-        c.gridy++;
-        c.insets = new Insets(0, 0, 28, 0);
+        panel.add(new JLabel("Contraseña:"));
         txtPassword = new JPasswordField();
         EstilosUI.estilizarCampoTexto(
                 txtPassword, "Contraseña", false);
-        txtPassword.setPreferredSize(new Dimension(310, 42));
-        panel.add(txtPassword, c);
+        panel.add(txtPassword);
 
-        c.gridy++;
-        c.insets = new Insets(0, 0, 0, 0);
+        panel.add(new JLabel(""));
         btnIngresar = new JButton("Ingresar");
         EstilosUI.estilizarBoton(
                 btnIngresar, EstilosUI.PRIMARIO, Color.WHITE);
-        btnIngresar.setPreferredSize(new Dimension(310, 44));
-        panel.add(btnIngresar, c);
+        panel.add(btnIngresar);
         return panel;
     }
 
@@ -132,7 +71,11 @@ public class LoginFrame extends JFrame {
             dispose();
             new VentanaPrincipal().setVisible(true);
         } else {
-            JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.", "Error de acceso", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    "Usuario o contraseña incorrectos, "
+                    + "o no hay conexión con Oracle.",
+                    "Error de acceso",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 }
