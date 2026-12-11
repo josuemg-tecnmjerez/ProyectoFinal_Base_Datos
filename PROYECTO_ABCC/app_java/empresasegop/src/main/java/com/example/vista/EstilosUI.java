@@ -95,7 +95,7 @@ public final class EstilosUI {
                 placeholder);
         if (mostrarBotonLimpiar) {
             campo.putClientProperty(
-                    FlatClientProperties.TEXT_FIELD_CLEAR_BUTTON,
+                    FlatClientProperties.TEXT_FIELD_SHOW_CLEAR_BUTTON,
                     Boolean.TRUE);
         }
         campo.setFont(FUENTE_GLOBAL);

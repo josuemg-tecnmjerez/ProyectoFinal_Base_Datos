@@ -15,8 +15,6 @@ import javax.swing.border.EmptyBorder;
 
 public class VentanaPrincipal extends JFrame {
 
-    private static final Color FONDO = new Color(244, 247, 252);
-    private static final Color NAVY = new Color(17, 24, 39);
     private final JTabbedPane pestañas = new JTabbedPane();
     private final PanelDepartamentos panelDepartamentos =
             new PanelDepartamentos();
@@ -33,7 +31,7 @@ public class VentanaPrincipal extends JFrame {
         setLocationRelativeTo(null);
 
         JPanel contenedor = new JPanel(new BorderLayout());
-        contenedor.setBackground(FONDO);
+        contenedor.setBackground(EstilosUI.FONDO_GENERAL);
         contenedor.add(crearEncabezado(), BorderLayout.NORTH);
         contenedor.add(pestañas, BorderLayout.CENTER);
 
@@ -42,6 +40,7 @@ public class VentanaPrincipal extends JFrame {
         pestañas.addTab("Proyectos", panelProyectos);
         pestañas.addTab("Asignaciones y Vista", panelAsignaciones);
         pestañas.addTab("Gráficas y Reportes", panelReportes);
+        pestañas.setBackground(EstilosUI.FONDO_GENERAL);
         pestañas.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(ChangeEvent evento) {
@@ -69,7 +68,7 @@ public class VentanaPrincipal extends JFrame {
 
     private JPanel crearEncabezado() {
         JPanel encabezado = new JPanel(new BorderLayout());
-        encabezado.setBackground(NAVY);
+        encabezado.setBackground(EstilosUI.HEADER);
         encabezado.setBorder(new EmptyBorder(28, 36, 28, 36));
 
         JPanel textos = new JPanel();
@@ -92,7 +91,7 @@ public class VentanaPrincipal extends JFrame {
         etiqueta.setForeground(Color.WHITE);
         etiqueta.setFont(new Font("SansSerif", Font.BOLD, 12));
         etiqueta.setOpaque(true);
-        etiqueta.setBackground(new Color(20, 184, 166));
+        etiqueta.setBackground(EstilosUI.SECUNDARIO);
         etiqueta.setBorder(new EmptyBorder(8, 14, 8, 14));
         etiqueta.setHorizontalAlignment(SwingConstants.CENTER);
         encabezado.add(etiqueta, BorderLayout.EAST);
@@ -102,12 +101,17 @@ public class VentanaPrincipal extends JFrame {
 
     private JPanel crearPanelEmpleados() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(FONDO);
+        panel.setBackground(EstilosUI.FONDO_GENERAL);
+        panel.setBorder(new EmptyBorder(24, 24, 24, 24));
+
+        JPanel tarjeta = new JPanel(new BorderLayout());
+        EstilosUI.estilizarTarjeta(tarjeta, "Módulo Empleados");
         JLabel etiqueta = new JLabel("Módulo Empleados");
         etiqueta.setHorizontalAlignment(SwingConstants.CENTER);
         etiqueta.setFont(new Font("SansSerif", Font.BOLD, 22));
-        etiqueta.setForeground(new Color(31, 41, 55));
-        panel.add(etiqueta, BorderLayout.CENTER);
+        etiqueta.setForeground(EstilosUI.TEXTO_PRINCIPAL);
+        tarjeta.add(etiqueta, BorderLayout.CENTER);
+        panel.add(tarjeta, BorderLayout.CENTER);
         return panel;
     }
 
@@ -115,6 +119,7 @@ public class VentanaPrincipal extends JFrame {
         javax.swing.SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
+                EstilosUI.aplicarTemaGlobal();
                 new VentanaPrincipal().setVisible(true);
             }
         });
