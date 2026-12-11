@@ -25,12 +25,6 @@ import org.jfree.chart.JFreeChart;
 
 public class PanelReportes extends JPanel {
 
-    private static final String CONSULTA_BITACORA =
-            "SELECT id_log AS ID, dni_emp AS DNI, accion AS ACCION, "
-            + "detalle AS DETALLE, "
-            + "TO_CHAR(fecha, 'YYYY-MM-DD HH24:MI:SS') AS FECHA "
-            + "FROM BITACORA_EMPLEADOS ORDER BY id_log DESC";
-
     private final ReporteControlador reporteControlador =
             new ReporteControlador();
 
@@ -93,7 +87,8 @@ public class PanelReportes extends JPanel {
                 BorderFactory.createLineBorder(new Color(203, 213, 225)),
                 "Bitácora de Triggers"));
 
-        modeloBitacora = crearModelo(CONSULTA_BITACORA);
+        modeloBitacora = crearModelo(
+                reporteControlador.obtenerConsultaBitacora());
         tablaBitacora = modeloBitacora == null
                 ? new JTable() : new JTable(modeloBitacora);
         tablaBitacora.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -176,7 +171,8 @@ public class PanelReportes extends JPanel {
             return;
         }
         try {
-            modeloBitacora.establecerConsulta(CONSULTA_BITACORA);
+            modeloBitacora.establecerConsulta(
+                    reporteControlador.obtenerConsultaBitacora());
         } catch (SQLException e) {
             mostrarError("No se pudo refrescar la bitácora: "
                     + e.getMessage());

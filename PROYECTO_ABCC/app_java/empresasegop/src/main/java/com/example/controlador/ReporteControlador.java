@@ -63,6 +63,10 @@ public class ReporteControlador {
         return grafica;
     }
 
+    public String obtenerConsultaBitacora() {
+        return reporteDAO.obtenerConsultaBitacora();
+    }
+
     public String exportarReporteGeneralPDF(File archivoDestino) {
         try {
             List<String[]> datos = reporteDAO.obtenerDatosVistaProyectos();

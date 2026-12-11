@@ -12,6 +12,12 @@ import java.util.Map;
 
 public class ReporteDAO {
 
+    private static final String CONSULTA_BITACORA =
+            "SELECT id_log AS ID, dni_emp AS DNI, accion AS ACCION, "
+            + "detalle AS DETALLE, "
+            + "TO_CHAR(fecha, 'YYYY-MM-DD HH24:MI:SS') AS FECHA "
+            + "FROM BITACORA_EMPLEADOS ORDER BY id_log DESC";
+
     public Map<String, Double> obtenerHorasPorProyecto() throws SQLException {
         Connection conexion = obtenerConexion();
         String sql = "SELECT p.NombreProyecto, NVL(SUM(t.Horas), 0) AS TotalHoras "
@@ -94,6 +100,10 @@ public class ReporteDAO {
             }
         }
         return filas;
+    }
+
+    public String obtenerConsultaBitacora() {
+        return CONSULTA_BITACORA;
     }
 
     private Connection obtenerConexion() throws SQLException {
