@@ -76,7 +76,7 @@ public class ReporteControlador {
             };
             crearPdf(
                     archivoDestino,
-                    "Reporte General de Empleados y Proyectos - EMPRESAsegOp",
+                    "Reporte General de Empleados y Proyectos - EMPRESA",
                     encabezados,
                     datos);
             return "OK";
@@ -96,7 +96,7 @@ public class ReporteControlador {
             };
             crearPdf(
                     archivoDestino,
-                    "Bitácora de Triggers - EMPRESAsegOp",
+                    "Bitácora de Triggers - EMPRESA",
                     encabezados,
                     datos);
             return "OK";

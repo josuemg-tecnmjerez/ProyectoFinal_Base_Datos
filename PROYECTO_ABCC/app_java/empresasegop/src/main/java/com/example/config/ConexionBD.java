@@ -10,7 +10,7 @@ public class ConexionBD {
     private Connection conexion;
 
     private static final String URL= "jdbc:oracle:thin:@localhost:1521/FREEPDB1";
-    private static final String USUARIO = "C##JOSUE";
+    private static final String USUARIO = "C##JOSUE1";
     private static final String PASSWORD = "15DEDICIEMBRE";
 
     private ConexionBD(){

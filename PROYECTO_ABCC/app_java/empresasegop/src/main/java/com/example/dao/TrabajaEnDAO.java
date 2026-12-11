@@ -1,4 +1,4 @@
-package com.example.dao;
+        package com.example.dao;
 
 import com.example.config.ConexionBD;
 import com.example.modelo.TrabajaEn;

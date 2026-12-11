@@ -14,7 +14,7 @@ public class LoginFrame extends JFrame {
     private JButton btnIngresar;
 
     public LoginFrame() {
-        setTitle("Acceso - EMPRESAsegOp");
+        setTitle("Acceso - EMPRESA");
         setSize(350, 230);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
