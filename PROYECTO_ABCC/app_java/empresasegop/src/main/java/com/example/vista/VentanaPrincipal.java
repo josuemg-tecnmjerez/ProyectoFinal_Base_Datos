@@ -120,8 +120,10 @@ public class VentanaPrincipal extends JFrame {
             @Override
             public void run() {
                 EstilosUI.aplicarTemaGlobal();
-                new VentanaPrincipal().setVisible(true);
+                VentanaPrincipal ventana = new VentanaPrincipal();
+                ventana.setVisible(true);
             }
         });
     }
 }
+
