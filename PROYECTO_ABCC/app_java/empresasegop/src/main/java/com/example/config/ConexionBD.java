@@ -10,12 +10,12 @@ public class ConexionBD {
     private Connection conexion;
 
     private static final String URL= "jdbc:oracle:thin:@localhost:1521/FREEPDB1";
-    private static final String USUARIO = "EMPRESA"
+    private static final String USUARIO = "EMPRESA";
     private static final String PASSWORD = "15DEDICIEMBRE";
 
     private ConexionBD(){
         try{
-            class.forName("oracle.jdbc.OracleDriver");
+            Class.forName("oracle.jdbc.OracleDriver");
             conexion = DriverManager.getConnection(URL, USUARIO, PASSWORD);
             System.out.println("Conexion exitosa");
 

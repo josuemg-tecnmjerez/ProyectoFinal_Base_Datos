@@ -1,6 +1,6 @@
-package com.empresa.empresasegop.vista;
+package com.example.vista;
 
-import com.empresa.empresasegop.config.ConexionBD;
+import com.example.config.ConexionBD;
 import java.sql.*;
 import javax.swing.table.AbstractTableModel;
 
