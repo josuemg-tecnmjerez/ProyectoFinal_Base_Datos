@@ -23,6 +23,7 @@ public class VentanaPrincipal extends JFrame {
     private final PanelProyectos panelProyectos = new PanelProyectos();
     private final PanelAsignaciones panelAsignaciones =
             new PanelAsignaciones();
+    private final PanelReportes panelReportes = new PanelReportes();
 
     public VentanaPrincipal() {
         setTitle("EMPRESAsegOp - Panel principal");
@@ -40,6 +41,7 @@ public class VentanaPrincipal extends JFrame {
         pestañas.addTab("Departamentos", panelDepartamentos);
         pestañas.addTab("Proyectos", panelProyectos);
         pestañas.addTab("Asignaciones y Vista", panelAsignaciones);
+        pestañas.addTab("Gráficas y Reportes", panelReportes);
         pestañas.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(ChangeEvent evento) {
@@ -54,6 +56,10 @@ public class VentanaPrincipal extends JFrame {
                 if (pestañas.getSelectedComponent() == panelAsignaciones) {
                     // Actualiza empleados, proyectos y datos de todas las tablas.
                     panelAsignaciones.recargarTodo();
+                }
+                if (pestañas.getSelectedComponent() == panelReportes) {
+                    // Actualiza gráficas y bitácora al entrar a reportes.
+                    panelReportes.recargarPanel();
                 }
             }
         });
